@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marème Diop — Business Analyst & Consultante ERP Zoho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FBF3EE;
+    --bg-alt: #F4E4DC;
+    --card: #FFFDFB;
+    --ink: #3D2436;
+    --ink-soft: #6E5468;
+    --ink-faint: #9A8494;
+    --rose: #C97B84;
+    --rose-deep: #A5525F;
+    --gold: #B8935A;
+    --mauve: #8C7593;
+    --line: rgba(61,36,54,0.13);
+    --shadow: 0 20px 50px -25px rgba(61,36,54,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    color:var(--ink);
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  section{padding:120px 0;}
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--rose-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--rose-deep);
+    display:inline-block;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,243,238,0.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:22px;
+    color:var(--ink);
+  }
+  .logo span{color:var(--rose-deep);}
+  .nav-links{display:flex;gap:6px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:var(--ink-soft);
+    padding:9px 16px;border-radius:999px;transition:all .25s ease;
+  }
+  .nav-links a:hover{background:var(--bg-alt);color:var(--rose-deep);}
+  .nav-cta{
+    background:var(--ink);color:var(--bg)!important;
+    padding:10px 20px!important;border-radius:999px;
+    font-size:13.5px!important;
+  }
+  .nav-cta:hover{background:var(--rose-deep)!important;}
+  .burger{display:none;}
+
+  /* HERO */
+  .hero{
+    padding:100px 0 90px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  .kicker{
+    font-size:13px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--mauve);margin-bottom:22px;display:block;
+  }
+  .hero h1{
+    font-size:clamp(42px,5.4vw,68px);
+    line-height:1.02;font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:500;color:var(--rose-deep);
+  }
+  .role-line{
+    margin-top:26px;font-size:18px;color:var(--ink-soft);font-weight:600;
+    display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;
+  }
+  .role-line .dot{color:var(--rose);font-weight:700;}
+  .hero-quote{
+    margin-top:26px;font-family:'Fraunces',serif;font-style:italic;
+    font-size:19px;color:var(--ink-soft);max-width:480px;
+    border-left:2px solid var(--rose);padding-left:18px;
+  }
+  .hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:14.5px;
+    transition:all .25s ease;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--ink);color:var(--bg);}
+  .btn-primary:hover{background:var(--rose-deep);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--rose-deep);color:var(--rose-deep);}
+
+
+  .hero-portrait{height:420px;display:flex;align-items:center;justify-content:center;}
+  .hero-portrait img{width:min(100%,390px);height:420px;object-fit:cover;object-position:center 25%;border-radius:28px;box-shadow:var(--shadow);border:6px solid var(--card);}
+  /* Casquette stack (signature element) */
+  .stack{position:relative;height:420px;}
+  .hat-card{
+    position:absolute;top:50%;left:50%;
+    width:230px;min-height:150px;
+    background:var(--card);border-radius:20px;
+    box-shadow:var(--shadow);
+    border:1px solid var(--line);
+    padding:22px 24px;
+    transform-origin:center 160%;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease;
+  }
+  .hat-card .num{
+    font-family:'Fraunces',serif;font-style:italic;color:var(--rose);
+    font-size:13px;font-weight:600;
+  }
+  .hat-card h3{font-size:18px;margin-top:6px;font-weight:600;}
+  .hat-card p{font-size:12.5px;color:var(--ink-soft);margin:6px 0 0;line-height:1.45;}
+  .stack:hover .hat-card{box-shadow:0 26px 55px -25px rgba(61,36,54,0.45);}
+  .hat-card:nth-child(1){transform:translate(-50%,-50%) rotate(-16deg) translateY(-6px);z-index:1;}
+  .hat-card:nth-child(2){transform:translate(-50%,-50%) rotate(-9deg) translateY(-3deg);z-index:2;}
+  .hat-card:nth-child(3){transform:translate(-50%,-50%) rotate(-2deg);z-index:3;}
+  .hat-card:nth-child(4){transform:translate(-50%,-50%) rotate(5deg);z-index:4;}
+  .hat-card:nth-child(5){transform:translate(-50%,-50%) rotate(12deg) translateY(3deg);z-index:5;}
+  .hat-card:nth-child(6){transform:translate(-50%,-50%) rotate(19deg) translateY(6deg);z-index:6;}
+  .stack:hover .hat-card:nth-child(1){transform:translate(-50%,-50%) rotate(-34deg) translate(-40px,10px);}
+  .stack:hover .hat-card:nth-child(2){transform:translate(-50%,-50%) rotate(-20deg) translate(-24px,4px);}
+  .stack:hover .hat-card:nth-child(3){transform:translate(-50%,-50%) rotate(-6deg) translate(-6px,-2px);}
+  .stack:hover .hat-card:nth-child(4){transform:translate(-50%,-50%) rotate(8deg) translate(8px,-2px);}
+  .stack:hover .hat-card:nth-child(5){transform:translate(-50%,-50%) rotate(22deg) translate(24px,4px);}
+  .stack:hover .hat-card:nth-child(6){transform:translate(-50%,-50%) rotate(36deg) translate(40px,10px);}
+
+  /* ABOUT */
+  .about{background:var(--bg-alt);}
+  .about-grid{display:grid;grid-template-columns:0.7fr 1.3fr;gap:70px;align-items:start;}
+  .about h2{font-size:38px;font-weight:600;margin-bottom:22px;}
+  .about p{color:var(--ink-soft);font-size:16.5px;max-width:640px;}
+  .stat-row{display:flex;gap:40px;margin-top:34px;flex-wrap:wrap;}
+  .stat b{font-family:'Fraunces',serif;font-size:34px;color:var(--rose-deep);display:block;font-weight:600;}
+  .stat span{font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;}
+
+  /* CASQUETTES GRID */
+  .roles-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;
+  }
+  .role-card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:32px 28px;transition:all .3s ease;position:relative;overflow:hidden;
+  }
+  .role-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--rose);}
+  .role-card .tag{
+    display:inline-block;font-size:11px;font-weight:800;letter-spacing:0.08em;
+    text-transform:uppercase;color:var(--rose-deep);background:var(--bg-alt);
+    padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  .role-card h3{font-size:21px;font-weight:600;margin-bottom:10px;}
+  .role-card p{font-size:14.5px;color:var(--ink-soft);margin:0;}
+
+  /* COMPETENCES */
+  .comp-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:50px;margin-top:50px;}
+  .comp-block h3{
+    font-size:14px;text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--mauve);font-weight:800;margin-bottom:16px;font-family:'Manrope',sans-serif;
+  }
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px;}
+  .chip{
+    background:var(--card);border:1px solid var(--line);
+    padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;
+    color:var(--ink);
+  }
+  .chip.gold{border-color:rgba(184,147,90,0.4);color:var(--gold);background:rgba(184,147,90,0.08);}
+  .chip.rose{border-color:rgba(201,123,132,0.4);color:var(--rose-deep);background:rgba(201,123,132,0.08);}
+
+  /* PARCOURS TIMELINE */
+  .timeline{margin-top:55px;position:relative;padding-left:36px;}
+  .timeline::before{
+    content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--rose),var(--gold));
+  }
+  .tl-item{position:relative;padding-bottom:46px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";position:absolute;left:-36px;top:4px;width:12px;height:12px;
+    border-radius:50%;background:var(--card);border:3px solid var(--rose-deep);
+  }
+  .tl-date{font-size:12.5px;font-weight:800;color:var(--rose-deep);text-transform:uppercase;letter-spacing:0.06em;}
+  .tl-item h3{font-size:20px;font-weight:600;margin:6px 0 2px;}
+  .tl-item .org{font-size:14px;color:var(--ink-soft);font-weight:600;margin-bottom:10px;display:block;}
+  .tl-item ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+  .tl-item li{margin-bottom:4px;}
+
+  /* PROJETS */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;}
+  .proj-card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    overflow:hidden;transition:all .3s ease;display:flex;flex-direction:column;
+  }
+  .proj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .proj-top{
+    padding:26px 26px 0;
+  }
+  .proj-card .client{font-size:11.5px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);}
+  .proj-card h3{font-size:19px;font-weight:600;margin:8px 0 10px;}
+  .proj-card p{font-size:14px;color:var(--ink-soft);padding:0 26px;flex:1;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px;padding:18px 26px 26px;}
+  .proj-tags span{
+    font-size:11.5px;font-weight:700;background:var(--bg-alt);color:var(--ink-soft);
+    padding:4px 10px;border-radius:999px;
+  }
+
+  /* DIPLOMES */
+  .dip-list{margin-top:50px;display:grid;gap:16px;}
+  .dip-item{
+    display:grid;grid-template-columns:150px 1fr;gap:26px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:24px 28px;align-items:center;
+  }
+  .dip-item .yr{font-family:'Fraunces',serif;font-style:italic;color:var(--rose-deep);font-size:16px;font-weight:600;}
+  .dip-item h3{font-size:17.5px;font-weight:600;margin-bottom:4px;}
+  .dip-item span.school{color:var(--ink-soft);font-size:14px;}
+  .cert-banner{
+    margin-top:26px;background:linear-gradient(120deg,var(--ink),#5A3A4E);
+    border-radius:20px;padding:30px 34px;color:var(--bg);
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .cert-banner h3{color:var(--bg);font-size:19px;font-weight:600;}
+  .cert-banner p{color:rgba(251,243,238,0.75);font-size:13.5px;margin:4px 0 0;}
+  .cert-badge{
+    background:var(--rose);color:var(--ink);font-weight:800;font-size:12px;
+    padding:8px 16px;border-radius:999px;letter-spacing:0.04em;white-space:nowrap;
+  }
+
+  /* CONTACT */
+  .contact{background:var(--ink);color:var(--bg);border-radius:32px;margin:0 32px;padding:80px 60px;text-align:center;}
+  .contact h2{color:var(--bg);font-size:42px;font-weight:600;}
+  .contact h2 em{color:var(--rose);font-style:italic;}
+  .contact p{color:rgba(251,243,238,0.7);max-width:520px;margin:16px auto 34px;font-size:16px;}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .contact-links a{
+    background:rgba(251,243,238,0.08);border:1px solid rgba(251,243,238,0.2);
+    padding:13px 24px;border-radius:999px;font-weight:600;font-size:14.5px;
+    transition:all .25s ease;
+  }
+  .contact-links a:hover{background:var(--rose);color:var(--ink);border-color:var(--rose);}
+
+  footer{padding:40px 0;text-align:center;font-size:13px;color:var(--ink-faint);}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .hero{grid-template-columns:1fr;padding-top:60px;}
+    .stack{height:320px;order:-1;}
+    .hero-portrait{height:360px;order:-1;}
+    .hero-portrait img{height:360px;width:min(100%,320px);}
+    .about-grid{grid-template-columns:1fr;gap:34px;}
+    .roles-grid{grid-template-columns:1fr 1fr;}
+    .comp-cols{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .dip-item{grid-template-columns:1fr;gap:4px;}
+    .contact{margin:0 16px;padding:60px 24px;}
+    section{padding:80px 0;}
+  }
+  @media(max-width:600px){
+    .roles-grid{grid-template-columns:1fr;}
+    .hero-portrait{height:320px;}
+    .hero-portrait img{height:320px;}
+    .wrap{padding:0 20px;}
+  }
+  /* GALERIE / REALISATIONS */
+  .shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;}
+  .shot-card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;transition:all .3s ease;
+  }
+  .shot-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
+  .shot-card img{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1px solid var(--line);}
+  .shot-cap{padding:18px 20px;}
+  .shot-cap .tag{
+    font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);
+  }
+  .shot-cap h3{font-size:16.5px;font-weight:600;margin:6px 0 4px;}
+  .shot-cap p{font-size:13px;color:var(--ink-soft);margin:0;}
+
+  .gallery-grid{
+    columns:3; column-gap:20px; margin-top:50px;
+  }
+  .gallery-item{
+    break-inside:avoid; margin-bottom:20px; border-radius:18px; overflow:hidden;
+    border:1px solid var(--line); background:var(--card); transition:all .3s ease;
+  }
+  .gallery-item:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .gallery-item img{width:100%;display:block;}
+  .gallery-item .gcap{padding:14px 18px 18px;font-size:13px;color:var(--ink-soft);font-weight:600;}
+  @media(max-width:900px){
+    .shot-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{columns:2;}
+  }
+  @media(max-width:600px){
+    .shot-grid{grid-template-columns:1fr;}
+    .gallery-grid{columns:1;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#accueil" class="logo">M<span>.</span>Diop</a>
+    <ul class="nav-links">
+      <li><a href="#casquettes">Expertises</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#realisations">Solutions Zoho</a></li>
+      <li><a href="#formations">Formations</a></li>
+      <li><a href="#diplomes">Diplômes</a></li>
+      <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero" id="accueil" style="padding-bottom:0;">
+    <div>
+      <span class="kicker">Dakar, Sénégal</span>
+      <h1>Marème Diop<br><em>architecte de vos données</em></h1>
+      <div class="role-line">
+        <span>Business Analyst</span><span class="dot">·</span>
+        <span>Implémentatrice</span><span class="dot">·</span>
+        <span>Data Analyst</span><span class="dot">·</span>
+        <span>Formatrice</span><span class="dot">·</span>
+        <span>Panéliste</span>
+      </div>
+      <p class="hero-quote">« Be the change that you want to see in the world »</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Me contacter</a>
+        <a href="#projets" class="btn btn-ghost">Voir mes projets</a>
+      </div>
+    </div>
+    <div class="hero-portrait"><img src="images/portrait-mareme.jpg" alt="Portrait professionnel de Marème Diop"></div>
+  </section>
+</div>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">À propos</span>
+      <h2>Une seule personne,<br>plusieurs casquettes.</h2>
+    </div>
+    <div>
+      <p>Titulaire d’un Master en Business Intelligence de l’Université Cheikh Anta Diop de Dakar et d’une Licence Professionnelle en Génie Logiciel et Système d’Information. Depuis 2022, j'accompagne des PME sénégalaises dans leur transformation digitale au sein d'ITMobile Afrique : de l'analyse des besoins à l'implémentation de solutions Zoho One, en passant par la modélisation de données et la formation des équipes.</p>
+      <p>Autonome, proactive et — comme j'aime le dire — <strong>multi-casquette</strong>, je navigue naturellement entre le terrain commercial, la technique et la pédagogie, avec une conviction : une bonne donnée bien racontée change une décision.</p>
+      <div class="stat-row">
+        <div class="stat"><b>4+</b><span>Ans d'expérience BI</span></div>
+        <div class="stat"><b>6</b><span>Casquettes au quotidien</span></div>
+        <div class="stat"><b>5</b><span>Diplômes & certifications</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="casquettes">
+    <span class="eyebrow">Mes casquettes</span>
+    <h2 style="font-size:38px;font-weight:600;">Six rôles, une même exigence</h2>
+    <div class="roles-grid">
+      <div class="role-card"><span class="tag">Avant-vente</span><h3>Business Analyst</h3><p>Prospection, démonstrations et analyse des besoins pour cadrer la bonne solution avant tout déploiement.</p></div>
+      <div class="role-card"><span class="tag">Terrain</span><h3>Implémentatrice</h3><p>Paramétrage et déploiement de solutions Zoho (CRM, Analytics, Books, Creator...) adaptées à chaque métier.</p></div>
+      <div class="role-card"><span class="tag">Technique</span><h3>Data Analyst</h3><p>Architecture de données, ETL et construction de tableaux de bord décisionnels fiables et lisibles.</p></div>
+      <div class="role-card"><span class="tag">Accompagnement</span><h3>Support SAV</h3><p>Suivi post-implémentation, résolution des incidents et amélioration continue des solutions livrées.</p></div>
+      <div class="role-card"><span class="tag">Pédagogie</span><h3>Formatrice</h3><p>Conception de supports et animation de sessions pour rendre les utilisateurs autonomes sur leurs outils.</p></div>
+      <div class="role-card"><span class="tag">Visibilité</span><h3>Panéliste</h3><p>Interventions publiques autour de la donnée, du digital et de la transformation des entreprises sénégalaises.</p></div>
+    </div>
+  </section>
+
+  <section id="competences">
+    <span class="eyebrow">Compétences</span>
+    <h2 style="font-size:38px;font-weight:600;">Ma boîte à outils</h2>
+    <div class="comp-cols">
+      <div>
+        <div class="comp-block">
+          <h3>Écosystème & ERP</h3>
+          <div class="chip-row">
+            <span class="chip rose">Zoho One</span><span class="chip rose">Zoho CRM</span>
+            <span class="chip rose">Zoho Analytics</span><span class="chip rose">Zoho DataPrep</span>
+            <span class="chip rose">Zoho Books</span><span class="chip rose">Zoho Creator</span>
+            <span class="chip rose">Zoho People</span><span class="chip rose">Zoho Inventory</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h3>Business Intelligence & ETL</h3>
+          <div class="chip-row">
+            <span class="chip">Talend Studio</span><span class="chip">SSIS</span>
+            <span class="chip">Power BI Desktop</span>
+            <span class="chip">Modélisation Data Vault, Flocon, Étoile, Constellation</span>
+            <span class="chip">UML · Merise</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h3>Data & prédictif</h3>
+          <div class="chip-row">
+            <span class="chip gold">Systèmes de recommandation</span>
+            <span class="chip gold">Analyse de réseaux sociaux (iGraph / RStudio)</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="comp-block">
+          <h3>Langages & requêtes</h3>
+          <div class="chip-row">
+            <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">DAX</span>
+            <span class="chip">MDX</span><span class="chip">Deluge</span><span class="chip">HTML</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h3>Design & bureautique</h3>
+          <div class="chip-row">
+            <span class="chip">Figma</span><span class="chip">Canva</span><span class="chip">Zoho Workplace</span>
+          </div>
+        </div>
+        <div class="comp-block">
+          <h3>Savoir-être</h3>
+          <div class="chip-row">
+            <span class="chip">Capacité d'analyse</span><span class="chip">Autonomie</span>
+            <span class="chip">Proactivité</span><span class="chip">Adaptabilité</span>
+            <span class="chip">Travail sous pression</span><span class="chip">Esprit d'équipe</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="parcours">
+    <span class="eyebrow">Parcours</span>
+    <h2 style="font-size:38px;font-weight:600;">Expériences professionnelles</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-date">Depuis Septembre 2022</span>
+        <h3>Business Analyst</h3>
+        <span class="org">ITMobile Afrique — Dakar</span>
+        <ul>
+          <li>Prospection et démonstration auprès de clients tous secteurs confondus</li>
+          <li>Analyse des besoins, évaluation des systèmes existants et pilotage de projets</li>
+          <li>Implémentation, tests et reporting des solutions déployées</li>
+          <li>Supervision de la formation des utilisateurs et support SAV</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">Août 2020 — Mai 2021</span>
+        <h3>Stagiaire — Business Intelligence</h3>
+        <span class="org">Agile WAY — Dakar</span>
+        <ul>
+          <li>Recueil des besoins et recensement des sources de données / outil ETL</li>
+          <li>Création d'un entrepôt de données et implémentation d'un système décisionnel</li>
+          <li>Reporting décisionnel et gestion des demandes de la DAP</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">Juin — Août 2019</span>
+        <h3>Stagiaire — Développement</h3>
+        <span class="org">Centre des Ressources et d'Expertises / ESP — Dakar</span>
+        <ul>
+          <li>Conception d'une application de comptabilité des matières</li>
+          <li>Participation à la conception et au développement d’une application de comptabilité des matières</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">Juin — Septembre 2018</span>
+        <h3>Stagiaire — Reporting</h3>
+        <span class="org">CGF Bourse — Dakar</span>
+        <ul>
+          <li>Collecte de données Excel et intégration dans Power BI Desktop</li>
+          <li>Création de tableaux de bord et tableaux croisés dynamiques</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projets">
+    <span class="eyebrow">Projets phares</span>
+    <h2 style="font-size:38px;font-weight:600;">Ce que j'ai construit récemment</h2>
+    <div class="proj-grid">
+      <div class="proj-card"><div class="proj-top"><span class="client">Agroalimentaire · Production</span><h3>Application de gestion agro</h3></div><p>Conception d’une application métier couvrant les opérations de production, les stocks, la qualité, la traçabilité et le suivi commercial d’une activité agroalimentaire.</p><div class="proj-tags"><span>Zoho Creator</span><span>GPAO</span><span>Traçabilité</span></div></div>
+      <div class="proj-card"><div class="proj-top"><span class="client">Ressources humaines · Paie</span><h3>Logiciel de gestion de la paie</h3></div><p>Développement d’une application de gestion du personnel, des contrats, des éléments variables, des absences, des congés et du traitement de la paie.</p><div class="proj-tags"><span>Zoho Creator</span><span>Paie</span><span>RH</span></div></div>
+      <div class="proj-card"><div class="proj-top"><span class="client">Industrie · Maintenance</span><h3>Application GMAO</h3></div><p>Digitalisation du suivi des équipements, des demandes d’intervention et des opérations de maintenance préventive et corrective.</p><div class="proj-tags"><span>Zoho Creator</span><span>GMAO</span><span>Interventions</span></div></div>
+      <div class="proj-card"><div class="proj-top"><span class="client">Assurance · Relation client</span><h3>CRM Assurance</h3></div><p>Structuration du portefeuille, du suivi des prospects et clients, des contrats et des interactions avec les assurés.</p><div class="proj-tags"><span>Zoho CRM</span><span>Assurance</span><span>Relation client</span></div></div>
+      <div class="proj-card"><div class="proj-top"><span class="client">Recherche · Santé</span><h3>CRM pour institut de recherche</h3></div><p>Organisation des contacts, partenaires et activités de suivi d’un institut du domaine de la recherche et de la santé.</p><div class="proj-tags"><span>Zoho CRM</span><span>Recherche</span><span>Partenariats</span></div></div>
+      <div class="proj-card"><div class="proj-top"><span class="client">Automobile · Distribution</span><h3>CRM Automobile</h3></div><p>Paramétrage d’un CRM pour le suivi des prospects, des opportunités commerciales, des véhicules et du cycle de vente automobile.</p><div class="proj-tags"><span>Zoho CRM</span><span>Automobile</span><span>Ventes</span></div></div>
+    </div>
+  </section>
+
+  <section id="realisations">
+    <span class="eyebrow">Réalisations</span>
+    <h2 style="font-size:38px;font-weight:600;">Des solutions Zoho en conditions réelles</h2>
+    <p style="color:var(--ink-soft);max-width:720px;">Des moments de formation, de présentation et de mise en œuvre autour des solutions métiers. Les projets sont présentés par domaine, sans divulguer les noms des clients.</p>
+    <div class="shot-grid">
+      <div class="shot-card"><img src="images/formation-createur.jpg" alt="Session de formation autour de Zoho Creator et Zoho Desk"><div class="shot-cap"><span class="tag">Zoho Creator</span><h3>Applications métiers</h3><p>Accompagnement des équipes sur des applications adaptées à leurs processus opérationnels.</p></div></div>
+      <div class="shot-card"><img src="images/intervention-zoho-social.jpg" alt="Présentation d'une solution Zoho lors d'un événement"><div class="shot-cap"><span class="tag">Transformation digitale</span><h3>Présentation de solutions</h3><p>Présentation des usages et bénéfices des outils Zoho auprès des utilisateurs.</p></div></div>
+      <div class="shot-card"><img src="images/remise-attestation.jpg" alt="Remise d'une attestation de participation à une formation"><div class="shot-cap"><span class="tag">Formation</span><h3>Transfert de compétences</h3><p>Animation de formations et accompagnement à la prise en main des outils.</p></div></div>
+    </div>
+    <p style="font-size:13px;color:var(--ink-faint);margin-top:16px;">La capture d’écran de l’interface CRM à intégrer dans cette galerie reste à ajouter : elle n’apparaît pas parmi les fichiers transmis.</p>
+  </section>
+
+  <section id="formations">
+    <span class="eyebrow">Formations & interventions</span>
+    <h2 style="font-size:38px;font-weight:600;">Sur le terrain, devant les équipes</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="images/formation-groupe.jpg" alt="Atelier de formation en équipe, visages floutés"><div class="gcap">Atelier pratique avec les équipes — visages floutés</div></div>
+      <div class="gallery-item"><img src="images/intervention-spark.jpg" alt="Prise de parole lors d'un événement professionnel, visage flouté"><div class="gcap">Intervention et partage d’expérience lors d’un événement professionnel</div></div>
+      <div class="gallery-item"><img src="images/formation-equipe.jpg" alt="Formation en salle, visages floutés"><div class="gcap">Formation et accompagnement des utilisateurs</div></div>
+      <div class="gallery-item"><img src="images/formation-createur.jpg" alt="Présentation d'une formation Zoho, visage flouté"><div class="gcap">Présentation autour de Zoho Desk et Zoho Creator</div></div>
+    </div>
+  </section>
+
+
+  <section id="diplomes">
+    <span class="eyebrow">Diplômes & certifications</span>
+    <h2 style="font-size:38px;font-weight:600;">Ma formation</h2>
+    <div class="dip-list">
+      <div class="dip-item">
+        <span class="yr">2025 — 2026</span>
+        <div><h3>Master en Business Intelligence — obtenu</h3><span class="school">Université Cheikh Anta Diop de Dakar</span></div>
+      </div>
+      <div class="dip-item">
+        <span class="yr">2018 — 2019</span>
+        <div><h3>Licence Professionnelle en Génie Logiciel et Système d'Information</h3><span class="school">École Supérieure Polytechnique de Dakar</span></div>
+      </div>
+      <div class="dip-item">
+        <span class="yr">2017 — 2018</span>
+        <div><h3>Diplôme Supérieur de Technologie en Informatique</h3><span class="school">École Supérieure Polytechnique de Dakar</span></div>
+      </div>
+    </div>
+    <div class="cert-banner">
+      <div>
+        <h3>Certification ERP Zoho — Zoho Analytics</h3>
+        <p>Certified Associate — avril 2026</p>
+      </div>
+      <span class="cert-badge">✓ Certifiée</span>
+    </div>
+    <div class="cert-banner" style="margin-top:16px;">
+      <div>
+        <h3>Business English Coaching</h3>
+        <p>Certificat de fin de programme BEC</p>
+      </div>
+      <span class="cert-badge">✓ Certifiée</span>
+    </div>
+    <div class="cert-banner" style="margin-top:16px;background:linear-gradient(120deg,var(--rose-deep),var(--gold));">
+      <div>
+        <h3>Prix d'Honneur — ITMobile Afrique</h3>
+        <p>Pour le sens de l'organisation, la rigueur et l'initiative — janvier 2025</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+
+  <section class="contact" id="contact">
+    <h2>Construisons votre<br><em>prochain tableau de bord.</em></h2>
+    <p>Basée à Dakar, disponible pour des missions de conseil, de digitalisation ou de formation partout au Sénégal et à distance.</p>
+    <div class="contact-links">
+      <a href="mailto:maremed719@gmail.com">maremed719@gmail.com</a>
+      <a href="tel:+221772094883">+221 77 209 48 83</a>
+      <a href="https://www.linkedin.com/in/diop-mareme" target="_blank" rel="noopener">@diop-mareme</a>
+    </div>
+  </section>
+</div>
+
+<footer>© 2026 Marème Diop.</footer>
+
+</body>
+</html>
